@@ -1,6 +1,7 @@
 /** Maps the 'mdi-*' icon names used in templates to SVG paths (the admin uses the SVG icon set). */
-import { mdiAccountCircleOutline, mdiAccountGroup, mdiAlertCircleOutline, mdiAlertOutline, mdiAutoFix, mdiBlockHelper, mdiCalendarRange, mdiCalendarWeek, mdiCash, mdiChartBox, mdiChartLine, mdiCheckCircle, mdiCheckCircleOutline, mdiCheckDecagramOutline, mdiClose, mdiCloseCircleOutline, mdiCommentQuestionOutline, mdiConnection, mdiCreditCard, mdiEyeOutline, mdiFlagOutline, mdiFormatListBulleted, mdiLayersTriple, mdiMagnify, mdiProgressClock, mdiRefresh, mdiRobot, mdiSoccer, mdiSync, mdiTableSearch, mdiTrophy, mdiTune } from '@mdi/js';
+import { mdiDeleteOutline, mdiAccountCircleOutline, mdiAccountGroup, mdiAlertCircleOutline, mdiAlertOutline, mdiAutoFix, mdiBlockHelper, mdiCalendarRange, mdiCalendarWeek, mdiCash, mdiChartBox, mdiChartLine, mdiCheckCircle, mdiCheckCircleOutline, mdiCheckDecagramOutline, mdiClose, mdiCloseCircleOutline, mdiCommentQuestionOutline, mdiConnection, mdiCreditCard, mdiEyeOutline, mdiFlagOutline, mdiFormatListBulleted, mdiLayersTriple, mdiMagnify, mdiProgressClock, mdiRefresh, mdiRobot, mdiSoccer, mdiSync, mdiTableSearch, mdiTrophy, mdiTune } from '@mdi/js';
 export const MDI_BY_NAME: Record<string, string> = {
+  'mdi-delete-outline': mdiDeleteOutline,
   'mdi-account-circle-outline': mdiAccountCircleOutline,
   'mdi-account-group': mdiAccountGroup,
   'mdi-alert-circle-outline': mdiAlertCircleOutline,

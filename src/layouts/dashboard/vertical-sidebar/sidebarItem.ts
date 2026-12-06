@@ -30,6 +30,7 @@ const sidebarItem: menu[] = [
 
   { header: 'Predictions' },
   { title: 'AI Control', icon: RobotOutlined, to: '/ai-control' },
+  { title: 'AI performance', icon: LineChartOutlined, to: '/ai-performance' },
   { title: 'Sports & AI Tipsters', icon: TrophyOutlined, to: '/sports-ai' },
   { title: 'Predictions', icon: LineChartOutlined, to: '/predictions' },
   { title: 'Results history', icon: LineChartOutlined, to: '/prediction-history' },
@@ -38,6 +39,7 @@ const sidebarItem: menu[] = [
 
   { header: 'Growth' },
   { title: 'Marketing', icon: SoundOutlined, to: '/marketing' },
+  { title: 'Premium & passes', icon: CreditCardOutlined, to: '/premium' },
 
   { header: 'Tipsters' },
   { title: 'Applications', icon: UserOutlined, to: '/tipsters/applications', chip: 'Review', chipColor: 'warning' },
