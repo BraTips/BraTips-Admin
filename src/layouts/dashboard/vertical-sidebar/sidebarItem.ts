@@ -40,7 +40,7 @@ const sidebarItem: menu[] = [
   { title: 'AI Daily Accumulator', icon: ThunderboltOutlined, to: '/accumulator' },
   { title: 'Odds', icon: BarChartOutlined, to: '/odds' },
   { title: 'Trends', icon: ThunderboltOutlined, to: '/trends' },
-  { title: 'xGoals', icon: LineChartOutlined, to: '/xgoals' },
+  { title: 'Match Stats', icon: LineChartOutlined, to: '/xgoals' },
 
   { header: 'Platform' },
   { title: 'Users', icon: UserOutlined, to: '/users' },

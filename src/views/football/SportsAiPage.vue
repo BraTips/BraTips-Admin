@@ -96,7 +96,7 @@ onMounted(load);
   <v-card elevation="0" class="border rounded-lg">
     <v-card-title>Free football data</v-card-title>
     <v-card-text>
-      Football now uses ESPN's free public feed (fixtures, live scores, results, odds, lineups, standings) instead of Sportmonks. The model needs past results: the server backfills a year automatically on first start, or you can run it here.
+      Football uses ESPN's free public feed for fixtures, live scores, results, odds, lineups and standings. The model needs past results: the server backfills a year automatically on first start, or you can run it here.
       <div class="d-flex ga-3 align-center mt-3">
         <v-text-field v-model="backfillDays" type="number" min="7" max="1095" label="Days of history" density="compact" variant="outlined" hide-details style="max-width:180px" />
         <v-btn :loading="busy === 'backfill'" @click="backfill">Backfill history</v-btn>

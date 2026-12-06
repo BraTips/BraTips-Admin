@@ -32,8 +32,8 @@ const count = computed(() => rows.value.length);
 
 <template>
   <DataTable
-    title="Sportmonks Odds"
-    :subtitle="`${count} odds returned · pre-match and in-play prices from the server-side Sportmonks feed`"
+    title="Bookmaker Odds"
+    :subtitle="`${count} odds returned · today's pre-match 1X2 and goals prices from the free ESPN feed`"
     :headers="headers"
     :items="rows"
     item-key="id"
@@ -42,7 +42,7 @@ const count = computed(() => rows.value.length);
     v-model:search="search"
     search-label="Search odds"
     empty-title="No odds returned"
-    empty-text="No odds returned for this mode, or your Sportmonks plan does not include it."
+    empty-text="No prices published yet for today's fixtures. Live (in-play) odds are not available from the free feed."
   >
     <template #filters>
       <v-select v-model="mode" :items="['pre-match', 'inplay']" label="Mode" density="compact" variant="outlined" hide-details style="width: 150px" @update:model-value="load" />

@@ -10,7 +10,7 @@ const fields = [
   { key: 'status', label: 'Status', type: 'select' as const, choices: ['scheduled', 'live', 'finished', 'postponed', 'cancelled'] },
   { key: 'homeScore', label: 'Home Score', type: 'number' as const },
   { key: 'awayScore', label: 'Away Score', type: 'number' as const },
-  { key: 'externalId', label: 'Sportmonks ID' }
+  { key: 'externalId', label: 'External ID' }
 ];
 </script>
 
