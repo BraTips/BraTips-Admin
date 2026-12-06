@@ -33,6 +33,7 @@ const sidebarItem: menu[] = [
 
   { header: 'Analytics' },
   { title: 'AI Control', icon: RobotOutlined, to: '/ai-control' },
+  { title: 'Sports & AI Tipsters', icon: TrophyOutlined, to: '/sports-ai' },
   { title: 'Predictions', icon: LineChartOutlined, to: '/predictions' },
   { title: 'Prediction History', icon: LineChartOutlined, to: '/prediction-history' },
   { title: 'Bet of the Day', icon: ThunderboltOutlined, to: '/bet-of-day' },

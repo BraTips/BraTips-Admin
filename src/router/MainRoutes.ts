@@ -17,6 +17,7 @@ const MainRoutes = {
     { name: 'Predictions', path: '/predictions', component: () => import('@/views/football/PredictionsPage.vue') },
     { name: 'Prediction History', path: '/prediction-history', component: () => import('@/views/football/PredictionHistoryPage.vue') },
     { name: 'AI Control', path: '/ai-control', component: () => import('@/views/football/AiControlPage.vue') },
+    { name: 'Sports & AI Tipsters', path: '/sports-ai', component: () => import('@/views/football/SportsAiPage.vue') },
     { name: 'Bet of the Day', path: '/bet-of-day', component: () => import('@/views/football/BetOfDayPage.vue') },
     { name: 'AI Daily Accumulator', path: '/accumulator', component: () => import('@/views/football/AccumulatorPage.vue') },
     { name: 'Odds', path: '/odds', component: () => import('@/views/football/OddsPage.vue') },
