@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import { router } from './router';
 import vuetify from './plugins/vuetify';
+import '@fontsource/onest/latin-400'; import '@fontsource/onest/latin-500'; import '@fontsource/onest/latin-600'; import '@fontsource/onest/latin-700'; import '@fontsource/big-shoulders-display/latin-800';
 import '@/scss/style.scss';
 import { PerfectScrollbarPlugin } from 'vue3-perfect-scrollbar';
 import VueTablerIcons from 'vue-tabler-icons';

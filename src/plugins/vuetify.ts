@@ -1,4 +1,6 @@
-import { type ThemeDefinition, createVuetify } from 'vuetify';
+import { h } from 'vue';
+import { type ThemeDefinition, type IconSet, type IconProps, createVuetify } from 'vuetify';
+import { MDI_BY_NAME } from './mdiNames';
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
 import { mdiMagnify } from '@mdi/js';
 import * as components from 'vuetify/components';
@@ -7,34 +9,34 @@ import * as directives from 'vuetify/directives';
 const light: ThemeDefinition = {
   dark: false,
   variables: {
-    'border-color': '#f0f0f0',
+    'border-color': '#d9dfe9',
     'carousel-control-size': 10,
     gradient: 'linear-gradient(250.38deg, #fff0f4 2.39%, #ff9db7 34.42%, #ed275f 60.95%, #c8174c 84.83%, #7d1235 104.37%)',
     gradient2: 'linear-gradient(to right, #c8174c, #ed275f)',
-    'card-shadow': '0px 1px 4px rgba(0, 0, 0, 0.08)',
+    'card-shadow': '0 1px 0 rgba(14,26,48,.04)',
     'medium-opacity': 0.85,
     'high-opacity': 1
   },
   colors: {
-    primary: '#ed275f',
-    secondary: '#8c8c8c',
-    info: '#13c2c2',
-    success: '#52c41a',
+    primary: '#e8245c',
+    secondary: '#0e1a30',
+    info: '#2f6fed',
+    success: '#11875d',
     accent: '#FFAB91',
-    warning: '#faad14',
-    error: '#ff4d4f',
-    lightprimary: '#fff0f4',
-    lightsecondary: '#f5f5f5',
-    lightsuccess: '#EAFCD4',
+    warning: '#b7861a',
+    error: '#c8243f',
+    lightprimary: '#fde9ef',
+    lightsecondary: '#eef1f6',
+    lightsuccess: '#e3f4ec',
     lighterror: '#FFE7D3',
-    lightwarning: '#FFF6D0',
-    darkText: '#212121',
-    lightText: '#8c8c8c',
-    darkprimary: '#c8174c',
+    lightwarning: '#fbf3df',
+    darkText: '#0e1a30',
+    lightText: '#59667d',
+    darkprimary: '#b5123f',
     darksecondary: '#7a7878',
-    borderLight: '#e6ebf1',
+    borderLight: '#e8ecf2',
     inputBorder: '#a1a1a5',
-    containerBg: '#fafafb',
+    containerBg: '#eef1f6',
     surface: '#fff',
     'on-surface-variant': '#fff',
     facebook: '#4267b2',
@@ -44,6 +46,11 @@ const light: ThemeDefinition = {
     primary200: '#a1d2ff',
     secondary200: '#eeeeee'
   }
+};
+
+// Lets templates use icon="mdi-name" with the SVG icon set.
+const mdiNamed: IconSet = {
+  component: (props: IconProps) => h(mdi.component, { ...props, icon: typeof props.icon === 'string' && props.icon.startsWith('mdi-') ? (MDI_BY_NAME[props.icon] || props.icon) : props.icon })
 };
 
 export default createVuetify({
@@ -56,7 +63,7 @@ export default createVuetify({
       magnify: mdiMagnify
     },
     sets: {
-      mdi
+      mdi: mdiNamed
     }
   },
   theme: {

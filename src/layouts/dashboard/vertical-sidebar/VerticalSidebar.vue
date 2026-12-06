@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue';
+import { shallowRef, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useCustomizerStore } from '../../../stores/customizer';
 import sidebarItems from './sidebarItem';
 
@@ -10,6 +11,8 @@ import Logo from '../logo/LogoDark.vue';
 
 const customizer = useCustomizerStore();
 const sidebarMenu = shallowRef(sidebarItems);
+const route = useRoute();
+watch(() => route.fullPath, () => { if (window.innerWidth < 1280) customizer.Sidebar_drawer = false; });
 </script>
 
 <template>

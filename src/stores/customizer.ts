@@ -4,7 +4,8 @@ import config from '@/config';
 export const useCustomizerStore = defineStore({
   id: 'customizer',
   state: () => ({
-    Sidebar_drawer: config.Sidebar_drawer,
+    // Start closed on phones and tablets (the drawer overlays the page below 1280px).
+    Sidebar_drawer: typeof window !== 'undefined' && window.innerWidth < 1280 ? false : config.Sidebar_drawer,
     mini_sidebar: config.mini_sidebar,
     actTheme: config.actTheme,
     fontTheme: config.fontTheme
