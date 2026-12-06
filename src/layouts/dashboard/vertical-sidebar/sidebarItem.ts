@@ -10,7 +10,8 @@ import {
   SettingOutlined,
   CloudSyncOutlined,
   FlagOutlined,
-  LogoutOutlined
+  LogoutOutlined,
+  RobotOutlined
 } from '@ant-design/icons-vue';
 
 export interface menu {
@@ -31,6 +32,7 @@ const sidebarItem: menu[] = [
   { title: 'Matches', icon: CalendarOutlined, to: '/matches' },
 
   { header: 'Analytics' },
+  { title: 'AI Control', icon: RobotOutlined, to: '/ai-control' },
   { title: 'Predictions', icon: LineChartOutlined, to: '/predictions' },
   { title: 'Prediction History', icon: LineChartOutlined, to: '/prediction-history' },
   { title: 'Bet of the Day', icon: ThunderboltOutlined, to: '/bet-of-day' },
