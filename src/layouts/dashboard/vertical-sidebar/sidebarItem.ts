@@ -48,6 +48,7 @@ const sidebarItem: menu[] = [
 
   { header: 'Business' },
   { title: 'Users', icon: UserOutlined, to: '/users' },
+  { title: 'Email users', icon: MailOutlined, to: '/email-users' },
   { title: 'Billing', icon: CreditCardOutlined, to: '/billing' },
   { title: 'Reports', icon: FlagOutlined, to: '/reports' },
 
