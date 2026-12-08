@@ -81,8 +81,8 @@ const tableHeaders = computed(() =>
 // that self-reference is what produces a circular "implicitly has type any" type error.
 // Only forward slots the parent actually provided. Forwarding an empty slot for every column
 // makes Vuetify skip its default cell rendering, so plain columns (name, email...) came out blank.
-const slots = useSlots();
-const itemSlotNames = computed(() => props.headers.map((h) => `item.${h.key}`).filter((n) => !!slots[n]));
+const providedSlots = useSlots() as Record<string, unknown>;
+const itemSlotNames = computed<string[]>(() => props.headers.map((h) => `item.${h.key}`).filter((n) => !!providedSlots[n]));
 
 </script>
 

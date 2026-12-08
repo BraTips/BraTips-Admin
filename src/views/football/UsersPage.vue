@@ -57,6 +57,7 @@ onMounted(load);
     </template>
     <template #item.actions="{ item }">
       <v-btn size="small" variant="text" color="primary" @click="edit(item)">Edit</v-btn>
+      <v-btn size="small" variant="text" :to="{ path: '/email-users', query: { userId: item._id, name: item.name, email: item.email } }">Email</v-btn>
     </template>
   </DataTable>
 
