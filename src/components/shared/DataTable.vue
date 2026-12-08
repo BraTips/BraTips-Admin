@@ -8,7 +8,7 @@
  * straight through to v-data-table, so callers customise cells exactly the way they would
  * with v-data-table itself.
  */
-import { computed } from 'vue';
+import { computed, useSlots } from 'vue';
 
 interface Header {
   title: string;
@@ -79,7 +79,10 @@ const tableHeaders = computed(() =>
 // named slots. Forwarding is driven off the typed `headers` prop (not by iterating $slots)
 // so Volar/vue-tsc never has to infer this component's own slot signature from itself —
 // that self-reference is what produces a circular "implicitly has type any" type error.
-const itemSlotNames = computed(() => props.headers.map((h) => `item.${h.key}`));
+// Only forward slots the parent actually provided. Forwarding an empty slot for every column
+// makes Vuetify skip its default cell rendering, so plain columns (name, email...) came out blank.
+const slots = useSlots();
+const itemSlotNames = computed(() => props.headers.map((h) => `item.${h.key}`).filter((n) => !!slots[n]));
 
 </script>
 
