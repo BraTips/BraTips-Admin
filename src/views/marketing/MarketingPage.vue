@@ -23,8 +23,11 @@ async function act(key: string, fn: () => Promise<string>) {
   busy.value = key; message.value = ''; error.value = '';
   try { message.value = await fn(); status.value = await apiFetch('/admin/marketing/status'); } catch (e: any) { error.value = e.message; } finally { busy.value = ''; }
 }
+const hlMatch = ref(''); const hlUrl = ref('');
+const setHighlight = () => act('hl', async () => { await apiFetch(`/admin/engagement/highlights/${hlMatch.value.trim()}`, { method: 'PUT', body: JSON.stringify({ url: hlUrl.value.trim() || null }) }); return hlUrl.value.trim() ? 'Highlight clip saved.' : 'Highlight clip removed.'; });
+const runHighlights = () => act('hlrun', async () => { const r = await apiFetch('/admin/engagement/highlights/run', { method: 'POST', body: '{}' }); return r?.skipped ? 'Clip search is not set up yet. Add YOUTUBE_API_KEY and HIGHLIGHT_CHANNEL_IDS on the backend.' : `Checked recent matches. ${r?.found ?? 0} clips found.`; });
 const save = () => act('save', async () => {
-  const body = { telegramEnabled: s.value.telegramEnabled, telegramChannel: s.value.telegramChannel || '', morningHourUtc: Number(s.value.morningHourUtc), resultsHourUtc: Number(s.value.resultsHourUtc), morningPickCount: Number(s.value.morningPickCount), streakThreshold: Number(s.value.streakThreshold), digestEnabled: s.value.digestEnabled, digestHourUtc: Number(s.value.digestHourUtc), remindersEnabled: s.value.remindersEnabled };
+  const body = { telegramEnabled: s.value.telegramEnabled, telegramChannel: s.value.telegramChannel || '', morningHourUtc: Number(s.value.morningHourUtc), resultsHourUtc: Number(s.value.resultsHourUtc), morningPickCount: Number(s.value.morningPickCount), streakThreshold: Number(s.value.streakThreshold), digestEnabled: s.value.digestEnabled, digestHourUtc: Number(s.value.digestHourUtc), remindersEnabled: s.value.remindersEnabled, telegramLiveEnabled: !!s.value.telegramLiveEnabled, liveLeagues: s.value.liveLeagues || '', telegramPublicUrl: s.value.telegramPublicUrl || '', whatsappChannelUrl: s.value.whatsappChannelUrl || '', weeklyRecapEnabled: s.value.weeklyRecapEnabled !== false };
   s.value = await apiFetch('/admin/marketing/settings', { method: 'PUT', body: JSON.stringify(body) });
   return 'Marketing settings saved.';
 });
@@ -98,6 +101,25 @@ onMounted(load);
           <v-divider class="my-4" />
           <v-switch v-model="s.remindersEnabled" color="primary" label="Remind members before Premium expires" hide-details density="compact" />
           <p class="text-caption text-medium-emphasis mt-1 mb-0">For mobile money payers and referral bonus days, which don't renew by themselves.</p>
+          <v-divider class="my-4" />
+          <v-switch v-model="s.telegramLiveEnabled" color="primary" label="Post live goals and full-time scores to Telegram" hide-details density="compact" />
+          <v-text-field v-model="s.liveLeagues" label="Only these leagues (optional)" placeholder="Premier League, La Liga" variant="outlined" density="compact" hide-details class="mt-2" />
+          <p class="text-caption text-medium-emphasis mt-1 mb-0">Leave empty to post every league we track. Needs the Telegram channel above.</p>
+          <v-text-field v-model="s.telegramPublicUrl" label="Public Telegram link" placeholder="https://t.me/bratipsters" variant="outlined" density="compact" hide-details class="mt-3" />
+          <v-text-field v-model="s.whatsappChannelUrl" label="WhatsApp channel link" placeholder="https://whatsapp.com/channel/..." variant="outlined" density="compact" hide-details class="mt-2" />
+          <p class="text-caption text-medium-emphasis mt-1 mb-0">Shown as join buttons on the home page. WhatsApp has no posting API, so paste the WhatsApp text from the previews above.</p>
+          <v-divider class="my-4" />
+          <v-switch v-model="s.weeklyRecapEnabled" color="primary" label="Send the Sunday weekly recap email" hide-details density="compact" />
+          <p class="text-caption text-medium-emphasis mt-1 mb-0">Only members who opted in to emails get it. Every email has an unsubscribe link.</p>
+          <v-divider class="my-4" />
+          <b class="text-body-2">Match highlight clip</b>
+          <p class="text-caption text-medium-emphasis mt-1">Clips are found automatically from official channels. To set one by hand, paste the match ID and a YouTube link. Leave the link empty to remove it.</p>
+          <v-text-field v-model="hlMatch" label="Match ID" variant="outlined" density="compact" hide-details />
+          <v-text-field v-model="hlUrl" label="YouTube link" placeholder="https://www.youtube.com/watch?v=..." variant="outlined" density="compact" hide-details class="mt-2" />
+          <div class="d-flex ga-2 mt-2">
+            <v-btn variant="outlined" :loading="busy === 'hl'" :disabled="!/^[a-f\d]{24}$/i.test(hlMatch.trim())" @click="setHighlight">Save clip</v-btn>
+            <v-btn variant="text" :loading="busy === 'hlrun'" @click="runHighlights">Search for clips now</v-btn>
+          </div>
         </div>
       </div>
     </v-col>
