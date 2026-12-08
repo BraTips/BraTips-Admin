@@ -4,7 +4,7 @@ import { apiFetch } from '@/utils/api';
 import PageHeader from '@/components/shared/PageHeader.vue';
 
 const status = ref<any>(null), s = ref<any>({}), busy = ref(''), message = ref(''), error = ref('');
-const kind = ref<'morning' | 'results'>('morning');
+const kind = ref<'morning' | 'results' | 'bet'>('morning');
 const preview = ref<{ telegram: string; whatsapp: string } | null>(null);
 const copied = ref(false);
 const hours = Array.from({ length: 24 }, (_, h) => ({ title: `${String(h).padStart(2, '0')}:00 GMT`, value: h }));
@@ -12,7 +12,7 @@ const telegramPlain = computed(() => (preview.value?.telegram || '').replace(/<[
 const publicSite = computed(() => (import.meta.env.VITE_PUBLIC_SITE_URL || 'https://bratipsters.com').replace(/\/$/, ''));
 
 async function load() {
-  error.value = '';
+  error.value = ''; loadCodes();
   try { status.value = await apiFetch('/admin/marketing/status'); s.value = { ...status.value.settings }; } catch (e: any) { error.value = e.message; }
   await loadPreview();
 }
@@ -23,6 +23,10 @@ async function act(key: string, fn: () => Promise<string>) {
   busy.value = key; message.value = ''; error.value = '';
   try { message.value = await fn(); status.value = await apiFetch('/admin/marketing/status'); } catch (e: any) { error.value = e.message; } finally { busy.value = ''; }
 }
+const codes = ref<any[]>([]); const codeForm = ref({ bookmaker: 'SportyBet', code: '', label: '', url: '', note: '' });
+async function loadCodes() { try { codes.value = (await apiFetch('/admin/engagement/booking-codes')).data || []; } catch { /* optional */ } }
+const addCode = () => act('code', async () => { const b: any = { ...codeForm.value, code: codeForm.value.code.trim(), kind: 'bet-of-day' }; if (!b.url) delete b.url; if (!b.note) delete b.note; await apiFetch('/admin/engagement/booking-codes', { method: 'POST', body: JSON.stringify(b) }); codeForm.value.code = ''; codeForm.value.label = ''; codeForm.value.url = ''; codeForm.value.note = ''; await loadCodes(); await loadPreview(); return 'Booking code saved. It now shows on the Bet of the Day page and in the Telegram post.'; });
+const removeCode = (id: string) => act('code', async () => { await apiFetch(`/admin/engagement/booking-codes/${id}`, { method: 'DELETE' }); await loadCodes(); await loadPreview(); return 'Booking code removed.'; });
 const hlMatch = ref(''); const hlUrl = ref('');
 const setHighlight = () => act('hl', async () => { await apiFetch(`/admin/engagement/highlights/${hlMatch.value.trim()}`, { method: 'PUT', body: JSON.stringify({ url: hlUrl.value.trim() || null }) }); return hlUrl.value.trim() ? 'Highlight clip saved.' : 'Highlight clip removed.'; });
 const runHighlights = () => act('hlrun', async () => { const r = await apiFetch('/admin/engagement/highlights/run', { method: 'POST', body: '{}' }); return r?.skipped ? 'Clip search is not set up yet. Add YOUTUBE_API_KEY and HIGHLIGHT_CHANNEL_IDS on the backend.' : `Checked recent matches. ${r?.found ?? 0} clips found.`; });
@@ -35,7 +39,7 @@ const testTelegram = () => act('test', async () => { await apiFetch('/admin/mark
 const send = (k: string) => act(k, async () => {
   const r = await apiFetch(`/admin/marketing/send/${k}`, { method: 'POST', body: '{}' }, 120000);
   if (r?.sent === false) throw new Error(r.reason || 'Nothing was sent.');
-  return k === 'digest' ? `Morning email sent to ${r.sent ?? 0} subscribers.` : k === 'reminders' ? `${r.sent ?? 0} expiry reminders sent.` : k === 'streaks' ? `${r.sent ?? 0} streak posts sent.` : `${k === 'morning' ? 'Morning picks' : 'Results'} posted to Telegram.`;
+  return k === 'digest' ? `Morning email sent to ${r.sent ?? 0} subscribers.` : k === 'reminders' ? `${r.sent ?? 0} expiry reminders sent.` : k === 'streaks' ? `${r.sent ?? 0} streak posts sent.` : `${k === 'morning' ? 'Morning picks' : k === 'bet' ? 'Bet of the Day' : 'Results'} posted to Telegram.`;
 });
 async function copyWhatsApp() {
   try { await navigator.clipboard.writeText(preview.value?.whatsapp || ''); copied.value = true; setTimeout(() => (copied.value = false), 2000); } catch { error.value = 'Copy failed. Select the text and copy it manually.'; }
@@ -56,11 +60,27 @@ onMounted(load);
 
   <v-row dense>
     <v-col cols="12" lg="7">
+      <div class="bt-panel mb-4">
+        <div class="bt-panel-head"><h2>Booking codes for today</h2></div>
+        <div class="bt-panel-body">
+          <p class="text-caption text-medium-emphasis mb-3">Build today's Bet of the Day slip in the SportyBet app, copy its booking code and paste it here. It appears on the website and in the Telegram post. Codes are not created or fetched automatically.</p>
+          <v-row dense>
+            <v-col cols="6" md="2"><v-text-field v-model="codeForm.bookmaker" label="Bookmaker" variant="outlined" density="compact" hide-details /></v-col>
+            <v-col cols="6" md="2"><v-text-field v-model="codeForm.code" label="Code" placeholder="AB12CD" variant="outlined" density="compact" hide-details /></v-col>
+            <v-col cols="6" md="2"><v-text-field v-model="codeForm.label" label="Label (optional)" placeholder="Ghana" variant="outlined" density="compact" hide-details /></v-col>
+            <v-col cols="6" md="3"><v-text-field v-model="codeForm.url" label="Link (optional)" variant="outlined" density="compact" hide-details /></v-col>
+            <v-col cols="12" md="3"><v-btn color="primary" variant="flat" block :loading="busy === 'code'" :disabled="codeForm.code.trim().length < 4" @click="addCode">Add code</v-btn></v-col>
+          </v-row>
+          <div v-if="codes.length" class="d-flex flex-wrap ga-2 mt-3">
+            <v-chip v-for="c in codes" :key="c._id" closable @click:close="removeCode(c._id)">{{ c.bookmaker }} · {{ c.code }}<span v-if="c.label"> · {{ c.label }}</span></v-chip>
+          </div>
+        </div>
+      </div>
       <div class="bt-panel">
         <div class="bt-panel-head">
           <h2>Today's posts</h2>
           <v-btn-toggle v-model="kind" mandatory density="compact" variant="outlined" divided @update:model-value="loadPreview">
-            <v-btn value="morning">Morning picks</v-btn><v-btn value="results">Evening results</v-btn>
+            <v-btn value="morning">Morning picks</v-btn><v-btn value="bet">Bet of the Day</v-btn><v-btn value="results">Evening results</v-btn>
           </v-btn-toggle>
         </div>
         <div class="bt-panel-body">
