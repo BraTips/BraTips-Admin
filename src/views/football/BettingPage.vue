@@ -188,7 +188,7 @@ onMounted(load);
         <div>Up to {{ money(form.liveMaxStake) }} {{ form.liveCurrency }} per bet and {{ money(form.liveMaxDailyRisk) }} {{ form.liveCurrency }} at risk per day.</div>
       </div>
       <v-spacer />
-      <v-btn color="white" variant="flat" :loading="stopping" @click="stop">Stop live betting</v-btn>
+      <v-btn variant="flat" class="stop-live" :loading="stopping" @click="stop">Stop live betting</v-btn>
     </div>
   </v-alert>
   <v-alert v-if="stopped" type="warning" variant="tonal" class="mb-4">Live betting switched itself off: {{ stopped }}</v-alert>
@@ -198,8 +198,8 @@ onMounted(load);
   <template v-if="summary">
     <v-row>
       <v-col cols="12" sm="6" md="3"><StatCard label="Virtual balance" :value="`${money(summary.balance)} ${currency}`" :caption="`${money(summary.openStakes)} in open bets`" /></v-col>
-      <v-col cols="12" sm="6" md="3"><StatCard label="Profit" :value="`${signed(summary.profit)} ${currency}`" :caption="`Return on stakes: ${percent(summary.roiPct)}`" /></v-col>
-      <v-col cols="12" sm="6" md="3"><StatCard label="Settled bets" :value="summary.settled" :caption="`${summary.won} won · ${summary.lost} lost · ${summary.void} void`" /></v-col>
+      <v-col cols="12" sm="6" md="3"><StatCard label="Practice profit" :value="`${signed(summary.profit)} ${currency}`" :caption="`Return on stakes: ${percent(summary.roiPct)}`" /></v-col>
+      <v-col cols="12" sm="6" md="3"><StatCard label="Settled practice bets" :value="summary.settled" :caption="`${summary.won} won · ${summary.lost} lost · ${summary.void} void`" /></v-col>
       <v-col cols="12" sm="6" md="3"><StatCard label="Versus closing odds" :value="percent(summary.avgClosingLineValuePct)" caption="Above 0% means you beat the final price" /></v-col>
     </v-row>
     <v-alert v-if="summary.note" type="warning" variant="tonal" density="compact" class="mt-4">{{ summary.note }}</v-alert>
@@ -309,3 +309,10 @@ onMounted(load);
     </v-table>
   </v-card>
 </template>
+
+<style scoped>
+.stop-live {
+  background: #fff !important;
+  color: #b3122e !important;
+}
+</style>
