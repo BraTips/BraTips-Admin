@@ -36,7 +36,7 @@ const sidebarItem: menu[] = [
   { title: 'Results history', icon: LineChartOutlined, to: '/prediction-history' },
   { title: 'Bet of the Day', icon: ThunderboltOutlined, to: '/bet-of-day' },
   { title: 'Accumulators', icon: ThunderboltOutlined, to: '/accumulator' },
-  { title: 'Practice betting', icon: BarChartOutlined, to: '/practice-betting' },
+  { title: 'Betting', icon: BarChartOutlined, to: '/betting' },
 
   { header: 'Growth' },
   { title: 'Marketing', icon: SoundOutlined, to: '/marketing' },
