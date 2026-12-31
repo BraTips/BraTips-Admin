@@ -20,6 +20,7 @@ const MainRoutes = {
     { name: 'Marketing', path: '/marketing', component: () => import('@/views/marketing/MarketingPage.vue') },
     { name: 'AI Performance', path: '/ai-performance', component: () => import('@/views/football/AiPerformancePage.vue') },
     { name: 'Premium Tools', path: '/premium', component: () => import('@/views/billing/PremiumToolsPage.vue') },
+    { name: 'Learning trial', path: '/learning', component: () => import('@/views/football/LearningPage.vue') },
     { name: 'AI Control', path: '/ai-control', component: () => import('@/views/football/AiControlPage.vue') },
     { name: 'Sports & AI Tipsters', path: '/sports-ai', component: () => import('@/views/football/SportsAiPage.vue') },
     { name: 'Betting', path: '/betting', component: () => import('@/views/football/BettingPage.vue') },
